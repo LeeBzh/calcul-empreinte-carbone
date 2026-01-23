@@ -15,9 +15,11 @@ import {ApiService} from '../service/api-service';
 export class CarbonFootprintForm {
 
   public form: FormGroup;
+  public resume;
 
   constructor(private carbonFootprintCompute: CarbonFootprintCompute,
               private apiService : ApiService) {
+    this.resume = this.carbonFootprintCompute.resume
 
     this.form = new FormGroup({
       distance : new FormControl(null, [Validators.min(0.01), Validators.pattern(/^\d*\.?\d+$/), Validators.required]),
@@ -62,8 +64,10 @@ async onSubmit() {
       this.apiService.addTrips(distance, consumptionFor100Km, co2, date, type).subscribe({
         next: () => {
           console.log('Voyage ajouté : ' + distance, consumptionFor100Km, co2, date, type  );
-          this.apiService.getTrips();
-          this.form.reset({ type: 'car' });
+          this.apiService.getTrips().subscribe(() => {
+              this.carbonFootprintCompute.getTripResume();
+            this.form.reset({ type: 'car' });
+          });
         },
         error: (err) => console.error(err)
       });

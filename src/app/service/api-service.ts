@@ -40,7 +40,7 @@ export class ApiService {
           this._trips.set(trips)
         }
       )
-    ).subscribe();
+    )
   }
 
   async getCo2byTravelType(type : string, distance : number, consumption? : number): Promise<number> {
@@ -59,7 +59,7 @@ export class ApiService {
     return result.empreinteCarbone;
   }
 
-  addTrips(distanceKm: number, consommation: number, co2: number, date: Date, travelType : string){
+  addTrips(distanceKm: number, consommation: number | undefined, co2: number, date: Date, travelType : string){
     const data = {
       userId: '1',
       distance: distanceKm,

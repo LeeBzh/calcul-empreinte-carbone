@@ -1,10 +1,9 @@
 <section>
   <article>
     <h2>Bilan</h2>
-    <p>Consommation pour 100 Km : <span [class]="{'red' : consumptionFor100Km>7, 'green' : consumptionFor100Km<4}">{{ consumptionFor100Km | number : '1.2-2'  }} L</span></p>
-    <p>Nombre de Km : <span [class]="{'low-distance' : distanceKm<100, 'high-distance': distanceKm>500}">{{ distanceKm }}</span></p>
-    <p>Consommation totale : {{ distanceKm * consumptionFor100Km / 100 | number : '1.2-2' }}</p>
-    <p>Quantité totale de Co2 : {{ quantityCo2 | number : '1.2-2'}}<p>
+    <p>Consommation moyenne pour 100 Km (trajets en voiture) : <span [class]="{'red' : consumptionFor100Km>7, 'green' : consumptionFor100Km<4}">{{ resume().averageConsumption | number : '1.2-2'  }} L</span></p>
+    <p>Nombre de Km : <span [class]="{'low-distance' : distanceKm<100, 'high-distance': distanceKm>500}">{{ resume().totalDistance }}</span></p>
+    <p>Quantité totale de Co2 : {{ resume().totalQuantityCo2 | number : '1.2-2'}}<p>
 
     @if (consumptionFor100Km>7) {
       <h3>Attention votre consommation est élévée !</h3>
@@ -12,7 +11,6 @@
     @if (consumptionFor100Km<4) {
       <h3>Félicitations, votre consommation est faible !</h3>
     }
-    <button (click)="add100()">+100km</button>
   </article>
 </section>
 
@@ -41,7 +39,7 @@
     </tbody>
   </table>
 
-  <button (click)="addTrip()">Générer un voyage aléatoire</button>
+  <button (click)="addRandomTrip()">Générer un voyage aléatoire</button>
     <p>Nombre de voyages réalisés : {{ trips().length }}</p>
   </article>
 
