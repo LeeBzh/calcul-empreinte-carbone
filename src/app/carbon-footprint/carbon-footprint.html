@@ -1,15 +1,15 @@
 <section>
   <article>
-    <h2>Bilan</h2>
+    <h2>Bilan carbone : {{ resume().totalQuantityCo2 | number : '1.2-2'}} Kg de Co2</h2>
+    <p>Distance totale parcourue : <span [class]="{'low' : distanceKm<100, 'high': distanceKm>500}">{{ resume().totalDistance }} Km</span></p>
+    <p>Nombre de voyages réalisés : {{ trips().length }}</p>
     <p>Consommation moyenne pour 100 Km (trajets en voiture) : <span [class]="{'red' : consumptionFor100Km>7, 'green' : consumptionFor100Km<4}">{{ resume().averageConsumption | number : '1.2-2'  }} L</span></p>
-    <p>Nombre de Km : <span [class]="{'low-distance' : distanceKm<100, 'high-distance': distanceKm>500}">{{ resume().totalDistance }}</span></p>
-    <p>Quantité totale de Co2 : {{ resume().totalQuantityCo2 | number : '1.2-2'}}<p>
 
     @if (consumptionFor100Km>7) {
-      <h3>Attention votre consommation est élévée !</h3>
+      <p class="low">Attention votre consommation est élévée !</p>
     }
     @if (consumptionFor100Km<4) {
-      <h3>Félicitations, votre consommation est faible !</h3>
+      <p class ="high">Félicitations, votre consommation est faible !</p>
     }
   </article>
 </section>
@@ -40,9 +40,8 @@
   </table>
 
   <button (click)="addRandomTrip()">Générer un voyage aléatoire</button>
-    <p>Nombre de voyages réalisés : {{ trips().length }}</p>
-  </article>
 
-<app-carbon-footprint-form></app-carbon-footprint-form>
-<app-carbon-footprint-result></app-carbon-footprint-result>
+  </article>
 </section>
+<app-carbon-footprint-form></app-carbon-footprint-form>
+

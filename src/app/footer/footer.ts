@@ -13,6 +13,6 @@ export class Footer {
   date : Date;
 
   constructor() {
-    this.date = new Date();
+    this.date = new Date(2026,0,23);
   }
 }

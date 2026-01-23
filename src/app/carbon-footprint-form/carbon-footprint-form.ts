@@ -22,7 +22,7 @@ export class CarbonFootprintForm {
     this.resume = this.carbonFootprintCompute.resume
 
     this.form = new FormGroup({
-      distance : new FormControl(null, [Validators.min(0.01), Validators.pattern(/^\d*\.?\d+$/), Validators.required]),
+      distance : new FormControl(null, [Validators.min(0.01), Validators.required]),
       type: new FormControl('car', Validators.required),
       date: new FormControl(null, [Validators.required]),
     });
@@ -42,7 +42,7 @@ export class CarbonFootprintForm {
     if (!this.form.get('consumptionFor100Km')) {
       this.form.addControl(
      'consumptionFor100Km',
-      new FormControl(null, [Validators.min(0.01), Validators.pattern(/^\d*\.?\d+$/), Validators.required])
+      new FormControl(null, [Validators.min(0.01), Validators.required])
       );
     }
   }
@@ -55,6 +55,7 @@ export class CarbonFootprintForm {
 
 
 async onSubmit() {
+  this.form.markAllAsTouched();
     if (this.form.valid) {
       const distance = this.form.value.distance;
       const type = this.form.value.type;

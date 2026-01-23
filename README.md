@@ -2,6 +2,16 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
 
+## DB sqlLite
+
+To create the local db, start the js server : 
+
+```bash
+cd ./serveurJs
+npm install
+node index.js 
+```
+
 ## Development server
 
 To start a local development server, run:

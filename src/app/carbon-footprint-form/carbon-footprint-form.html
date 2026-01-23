@@ -6,10 +6,10 @@
       <input type="number" id="distance" name="distance" formControlName="distance">
       @if (form.get('distance')?.touched || form.get('distance')?.dirty){
         @if(form.get('distance')?.hasError('required')){
-          <div class="error">Le champs est obligatoire</div>
+          <p class="error">Le champs est obligatoire</p>
         }
-        @if(form.get('distance')?.hasError('distance')){
-          <div class="error">Ce champs n'est pas valide</div>
+        @if(form.get('distance')?.hasError('min')){
+          <p class="error">La distance doit être supérieure à 0.</p>
         }
       }
 
@@ -25,10 +25,10 @@
         <input type="number" id="consumptionFor100Km" name="consumptionFor100Km" formControlName="consumptionFor100Km">
         @if (form.get('consumptionFor100Km')?.touched || form.get('consumptionFor100Km')?.dirty){
           @if(form.get('consumptionFor100Km')?.hasError('required')){
-            <div class="error">Le champs est obligatoire</div>
+            <p class="error">Le champs est obligatoire</p>
           }
-          @if(form.get('consumptionFor100Km')?.hasError('consumptionFor100Km')){
-            <div class="error">Ce champs n'est pas valide</div>
+          @if(form.get('consumptionFor100Km')?.hasError('min')){
+            <p class="error">La consommation pour 100km doit être supérieure à 0.</p>
           }
         }
       }
@@ -37,7 +37,7 @@
       <input type="date" id="date" name="date" formControlName="date">
       @if (form.get('date')?.touched || form.get('date')?.dirty){
         @if(form.get('date')?.hasError('required')){
-          <div class="error">Le champs est obligatoire</div>
+          <p class="error">Le champs est obligatoire</p>
         }
       }
       <button type="submit">Ajouter</button>

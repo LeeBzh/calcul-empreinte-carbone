@@ -1,6 +1,5 @@
 import {Component} from '@angular/core';
 import {CarbonFootprintForm} from '../carbon-footprint-form/carbon-footprint-form';
-import {CarbonFootprintResult} from '../carbon-footprint-result/carbon-footprint-result';
 import {DecimalPipe} from '@angular/common';
 import {CarbonFootprintCompute} from '../service/carbon-footprint-compute';
 import {ApiService} from '../service/api-service';
@@ -10,7 +9,6 @@ import {TravelType} from '../models/trip';
   selector: 'app-carbon-footprint',
   imports: [
     CarbonFootprintForm,
-    CarbonFootprintResult,
     DecimalPipe,
   ],
   templateUrl: './carbon-footprint.html',

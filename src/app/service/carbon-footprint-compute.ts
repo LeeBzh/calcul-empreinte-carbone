@@ -1,6 +1,5 @@
 import {Injectable, signal} from '@angular/core';
 import {ApiService} from './api-service';
-import {catchError, firstValueFrom, map, Observable, throwError} from 'rxjs';
 import {TravelType} from '../models/trip';
 
 @Injectable({
@@ -23,7 +22,7 @@ export class CarbonFootprintCompute {
     const type: TravelType = types[randomIndex];
     let consumptionFor100Km: number | undefined = undefined;
     if (type == 'car') {
-      consumptionFor100Km = Math.floor(Math.random() * 20);
+      consumptionFor100Km = Math.floor(Math.random() * 10);
     }
     const co2 : number = await this.apiService.getCo2byTravelType(type, distance, consumptionFor100Km);
     const consumptionToSave = consumptionFor100Km !== undefined ? consumptionFor100Km : 0;
