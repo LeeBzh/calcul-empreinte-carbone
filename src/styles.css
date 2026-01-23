@@ -5,3 +5,8 @@
 .red{
   color: red;
 }
+
+.error {
+  color: red;
+  font-style: italic;
+}

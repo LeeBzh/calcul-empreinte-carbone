@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {CarbonFootprint} from './carbon-footprint/carbon-footprint';
 import {Header} from './header/header';
 import {Footer} from './footer/footer';
 

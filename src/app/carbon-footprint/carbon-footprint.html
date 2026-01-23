@@ -1,7 +1,8 @@
 <section>
   <article>
+    <h2>Bilan</h2>
     <p>Consommation pour 100 Km : <span [class]="{'red' : consumptionFor100Km>7, 'green' : consumptionFor100Km<4}">{{ consumptionFor100Km | number : '1.2-2'  }} L</span></p>
-    <p>Nombre de Km : <span [class]="{'basse-distance' : distanceKm<100, 'haute-distance': distanceKm>500}">{{ distanceKm }}</span></p>
+    <p>Nombre de Km : <span [class]="{'low-distance' : distanceKm<100, 'high-distance': distanceKm>500}">{{ distanceKm }}</span></p>
     <p>Consommation totale : {{ distanceKm * consumptionFor100Km / 100 | number : '1.2-2' }}</p>
     <p>Quantité totale de Co2 : {{ quantityCo2 | number : '1.2-2'}}<p>
 
@@ -22,22 +23,26 @@
     <thead>
     <tr>
       <th>Distance</th>
+      <th>Type de voyage</th>
       <th>Consommation pour 100 kms</th>
       <th>Co2</th>
     </tr>
     </thead>
     <tbody>
-    @for(trip of trips; track $index;){
+       @for(trip of trips(); track $index) {
       <tr>
       <td>{{ trip.distanceKm }} km</td>
-      <td>{{ trip.consumptionFor100Km }} L</td>
+        <td>{{trip.type }}</td>
+      <td>@if(trip.type == TravelType.CAR){
+        {{ trip.consumptionFor100Km }} L}</td>
       <td>{{ trip.quantityCo2 | number : '1.2-2'}} Kg de Co2</td>
-    </tr>
-    }
+      </tr>
+        }
     </tbody>
   </table>
 
-  <button (click)="addTrip()">Générer Voyage</button>
+  <button (click)="addTrip()">Générer un voyage aléatoire</button>
+    <p>Nombre de voyages réalisés : {{ trips().length }}</p>
   </article>
 
 <app-carbon-footprint-form></app-carbon-footprint-form>

@@ -1,1 +1,46 @@
-<p>carbon-footprint-form works!</p>
+<section>
+  <article>
+    <h2>Ajouter un voyage</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label for="distance">Distance</label>
+      <input type="number" id="distance" name="distance" formControlName="distance">
+      @if (form.get('distance')?.touched || form.get('distance')?.dirty){
+        @if(form.get('distance')?.hasError('required')){
+          <div class="error">Le champs est obligatoire</div>
+        }
+        @if(form.get('distance')?.hasError('distance')){
+          <div class="error">Ce champs n'est pas valide</div>
+        }
+      }
+
+      <label for="type">Type de voyage</label>
+      <select name ="type" id="type" formControlName="type">
+        <option value="car">Voiture</option>
+        <option value="train">Train</option>
+        <option value="plane">Avion</option>
+      </select>
+
+      @if (form.get('type')?.value ==="car"){
+        <label for="consumptionFor100Km">Consommation pour 100 Km</label>
+        <input type="number" id="consumptionFor100Km" name="consumptionFor100Km" formControlName="consumptionFor100Km">
+        @if (form.get('consumptionFor100Km')?.touched || form.get('consumptionFor100Km')?.dirty){
+          @if(form.get('consumptionFor100Km')?.hasError('required')){
+            <div class="error">Le champs est obligatoire</div>
+          }
+          @if(form.get('consumptionFor100Km')?.hasError('consumptionFor100Km')){
+            <div class="error">Ce champs n'est pas valide</div>
+          }
+        }
+      }
+
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date" formControlName="date">
+      @if (form.get('date')?.touched || form.get('date')?.dirty){
+        @if(form.get('date')?.hasError('required')){
+          <div class="error">Le champs est obligatoire</div>
+        }
+      }
+      <button type="submit">Ajouter</button>
+    </form>
+  </article>
+</section>

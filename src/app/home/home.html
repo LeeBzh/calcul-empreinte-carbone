@@ -1,3 +1,21 @@
-<p>Bienvenue sur "Carbon Footprint"</p>
-<button (click)="goToSummary()">Accéder au résumé</button>
-<button (click)="login()">Login</button>
+<div class="home">
+  <p>Bienvenue sur "Carbon Footprint"</p>
+<!--  <button (click)="goToSummary()">Accéder au résumé</button>-->
+<!--  <button (click)="login()">Login</button>-->
+  <form (ngSubmit)="onSubmit()">
+    <label for="username">Nom d'utilisateur</label>
+    <input (input)="checkUsername()" [(ngModel)]="username" type="text" id="username" name="username">
+      @if (usernameError){
+        <div class="error">{{ usernameError }}</div>
+      }
+
+    <label for="password">Mot de passe</label>
+    <input (input)="checkPassword()" [(ngModel)]="password" type="password" id="password" name="password">
+    @if (passwordError){
+      <div class="error">{{ passwordError }}</div>
+    }
+
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+
